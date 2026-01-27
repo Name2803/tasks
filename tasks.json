@@ -2,31 +2,37 @@
   {
     "id": 0,
     "task": "task 1",
-    "is_done": true
+    "is_done": true,
+    "is_active": false
   },
   {
     "id": 1,
     "task": "task 2",
-    "is_done": false
+    "is_done": false,
+    "is_active": false
   },
   {
     "id": 2,
     "task": "task 3",
-    "is_done": true
+    "is_done": true,
+    "is_active": false
   },
   {
     "id": 3,
     "task": "eat dinner",
-    "is_done": false
+    "is_done": false,
+    "is_active": false
   },
   {
     "id": 4,
     "task": "test new task",
-    "is_done": false
+    "is_done": false,
+    "is_active": false
   },
   {
     "id": 5,
     "task": "тестовый и таск",
-    "is_done": true
+    "is_done": true,
+    "is_active": false
   }
 ]

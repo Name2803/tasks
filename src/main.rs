@@ -1,20 +1,28 @@
-//use core::task;
+use task::*;
+use menu::print_menu;
+use std::io;
+
+use crossterm::{event::KeyEventKind, terminal, 
+    event::KeyCode};
+use ratatui::{DefaultTerminal, Frame, 
+    layout::{Constraint, Layout, Rect}, 
+    style::{Style, Stylize, Color}, 
+    symbols::border, 
+    text::{Line, Text}, 
+    widgets::{Block, Gauge, Widget, Cell, Row, Table}};
 
 
 mod task;
 mod menu;
 mod io_utils;
+mod tui_terminal;
 
-use task::*;
-use menu::print_menu;
 
 fn main() {
-    /*println!(
-        "Список задач: {} и {}",
-        "\x1b[1;32mготово\x1b[0m",
-        "\x1b[31mне готово\x1b[0m"
-    );
-    return;*/
+
+    //tui_terminal::tui_init();
+    
+
 
     let mut tasks: Vec<Task> = Vec::new();
     let mut id: u32 = 3;
@@ -22,26 +30,10 @@ fn main() {
     if let Err(e) = start_tasks(&mut tasks, &mut id) {
         eprintln!("Failed to read tasks: {}", e);
     }
-
-    loop {
-        print_menu();
-
-        let command: String = io_utils::read_input();
-        
-        // check which function we need to call
-        match command.trim() {
-            "show"  => show_tasks(&tasks),
-            "add"   => add_task(&mut tasks, &mut id),
-            "del"   => delete_task(&mut tasks, id),
-            "done"  => task_done(&mut tasks, id),
-            "udon"  => task_undone(&mut tasks, id),
-            "end"   => {
-                if let Err(e) = close_tasks(&tasks) {
-                    eprintln!("Failed to save tasks: {}", e);
-                }
-                break;
-            }
-            _       => println!("Unknown command!\nTry again:")
+    else {
+        for task in tasks.iter() {
+            println!("{}", task.task);
         }
     }
+    show_tasks(&mut tasks);
 }

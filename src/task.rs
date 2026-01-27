@@ -4,23 +4,27 @@ use std::io::Write;
 use serde_json;
 use serde::{Serialize, Deserialize};
 
+use crate::tui_terminal;
+
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Task {
     pub id: u32,
     pub task: String,
     pub is_done: bool,
+    pub is_active: bool,
 }
 
 
-pub fn show_tasks(tasks: &Vec<Task>) {
+pub fn show_tasks(tasks: &mut Vec<Task>) -> std::io::Result<()> {
     if tasks.is_empty() {
         println!("You don't have any tasks yet.");
     } else {
-        println!("ID\tTask\t\tDone");
-        for task in tasks {
+        for task in tasks.iter() {
             println!("{}\t{}\t{}", task.id, task.task, task.is_done);
         }
     }
+    tui_terminal::tui_init(tasks);
+    Ok(())
 }
 
 
@@ -34,6 +38,7 @@ pub fn add_task(tasks: &mut Vec<Task>, id: &mut u32) {
         id: *id,
         task: input.trim().to_string(),
         is_done: false,
+        is_active: false,
     };
 
     tasks.push(task);
